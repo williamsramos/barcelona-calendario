@@ -25,7 +25,7 @@ const defaultGames = [
   { id: cryptoId(), comp: "laliga", round: "Rodada 11ª", date: "2026-11-01", time: "14:00", team1: "barcelona", team2: "alaves", stadium: "Camp Nou", score: "6x1" },
   { id: cryptoId(), comp: "laliga", round: "Rodada 12ª", date: "2026-11-08", time: "14:00", team1: "atletico-de-madrid", team2: "barcelona", stadium: "Cívitas Metropolitano", score: "1x2" },
   { id: cryptoId(), comp: "laliga", round: "Rodada 13ª", date: "2026-11-22", time: "14:00", team1: "barcelona", team2: "villarreal", stadium: "Camp Nou", score: "3x2" },
-  { id: cryptoId(), comp: "laliga", round: "Rodada 14ª", date: "2026-11-29", time: "14:00", team1: "deportivo-a-coruna", team2: "barcelona", stadium: "Riazor", score: "x" },
+  { id: cryptoId(), comp: "laliga", round: "Rodada 14ª", date: "2026-11-29", time: "14:00", team1: "deportivo-a-coruna", team2: "barcelona", stadium: "Riazor", score: "1x5" },
   { id: cryptoId(), comp: "laliga", round: "Rodada 15ª", date: "2026-12-06", time: "14:00", team1: "barcelona", team2: "celta-vigo", stadium: "Camp Nou", score: "x" },
   { id: cryptoId(), comp: "laliga", round: "Rodada 16ª", date: "2026-12-13", time: "14:00", team1: "malaga", team2: "barcelona", stadium: "La Rosaleda", score: "x" },
   { id: cryptoId(), comp: "laliga", round: "Rodada 17ª", date: "2026-12-20", time: "14:00", team1: "barcelona", team2: "real-sociedad", stadium: "Camp Nou", score: "x" },
@@ -56,7 +56,7 @@ const defaultGames = [
   // ---------------- CHAMPIONS LEAGUE · FASE DE LIGA ----------------
   { id: cryptoId(), comp: "champions", round: "Fase de Liga · Jornada 1", date: "2026-09-09", time: "13:45", team1: "barcelona", team2: "feyenoord", stadium: "Camp Nou", score: "5x1" },
   { id: cryptoId(), comp: "champions", round: "Fase de Liga · Jornada 2", date: "2026-10-13", time: "16:00", team1: "galatasaray", team2: "barcelona", stadium: "Rams Park", score: "1x4" },
-  { id: cryptoId(), comp: "champions", round: "Fase de Liga · Jornada 3", date: "2026-10-20", time: "16:00", team1: "paris-saint-germain", team2: "barcelona", stadium: "Parc des Princes", score: "1x2" },
+  { id: cryptoId(), comp: "champions", round: "Fase de Liga · Jornada 3", date: "2026-10-20", time: "16:00", team1: "paris-saint-germain", team2: "barcelona", stadium: "Parc des Princes", score: "4x2" },
   { id: cryptoId(), comp: "champions", round: "Fase de Liga · Jornada 4", date: "2026-11-03", time: "17:00", team1: "barcelona", team2: "aston-villa", stadium: "Camp Nou", score: "3x0" },
   { id: cryptoId(), comp: "champions", round: "Fase de Liga · Jornada 5", date: "2026-11-25", time: "14:45", team1: "sabah", team2: "barcelona", stadium: "Bank Respublika Arena", score: "1x4" },
   { id: cryptoId(), comp: "champions", round: "Fase de Liga · Jornada 6", date: "2026-12-08", time: "17:00", team1: "barcelona", team2: "manchester-city", stadium: "Camp Nou", score: "x" },
@@ -920,8 +920,8 @@ function normalizarJogoInteresse(j) {
 
 const JOGOS_INTERESSE_SEED = [
   // ---------------- LA LIGA: REAL MADRID & ATLÉTICO DE MADRID ----------------
-  [14, "2026-11-28", "17:00", "real-madrid", "alaves", "laliga"],
-  [15, "2026-12-06", "", "athletic-club", "real-madrid", "laliga"],
+  [23, "2026-12-02", "15:00", "real-sociedad", "real-madrid", "laliga"],
+  [15, "2026-12-06", "12:15", "athletic-club", "real-madrid", "laliga"],
   [16, "2026-12-13", "", "real-madrid", "osasuna", "laliga"],
   [17, "2026-12-20", "", "deportivo-a-coruna", "real-madrid", "laliga"],
   [18, "2027-01-03", "", "real-madrid", "getafe", "laliga"],
@@ -929,7 +929,6 @@ const JOGOS_INTERESSE_SEED = [
   [20, "2027-01-17", "", "malaga", "real-madrid", "laliga"],
   [21, "2027-01-24", "", "real-madrid", "real-betis", "laliga"],
   [22, "2027-01-31", "", "rayo-vallecano", "real-madrid", "laliga"],
-  [23, "2027-02-07", "", "real-sociedad", "real-madrid", "laliga"],
   [24, "2027-02-14", "", "real-madrid", "athletic-club", "laliga"],
   [25, "2027-02-21", "", "sevilla", "real-madrid", "laliga"],
   [26, "2027-02-28", "", "real-madrid", "valencia", "laliga"],
@@ -945,8 +944,8 @@ const JOGOS_INTERESSE_SEED = [
   [37, "2027-05-23", "", "alaves", "real-madrid", "laliga"],
   [38, "2027-05-30", "", "real-madrid", "deportivo-a-coruna", "laliga"],
 
-  [14, "2026-11-28", "14:30", "elche", "atletico-de-madrid", "laliga"],
-  [15, "2026-12-06", "", "atletico-de-madrid", "real-betis", "laliga"],
+  
+  [15, "2026-12-06", "17:00", "atletico-de-madrid", "real-betis", "laliga"],
   [16, "2026-12-13", "", "atletico-de-madrid", "valencia", "laliga"],
   [17, "2026-12-20", "", "celta-vigo", "atletico-de-madrid", "laliga"],
   [18, "2027-01-03", "", "rayo-vallecano", "atletico-de-madrid", "laliga"],
