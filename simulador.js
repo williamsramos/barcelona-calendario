@@ -30,8 +30,7 @@ function cryptoId() {
 
 let games = [
   // LA LIGA · 1º TURNO
-  { id: cryptoId(), comp: "laliga", round: "RODADA 23ª", date: "02/12", time: "17:30", team1: "barcelona", team2: "atletico-de-madrid", stadium: "Camp Nou", score: "x" },
-  { id: cryptoId(), comp: "laliga", round: "RODADA 15ª", date: "06/12", time: "14:00", team1: "barcelona", team2: "celta-vigo", stadium: "Camp Nou", score: "x" },
+  { id: cryptoId(), comp: "laliga", round: "RODADA 15ª", date: "06/12", time: "14:00", team1: "barcelona", team2: "celta-vigo", stadium: "Camp Nou", score: "4x0" },
   { id: cryptoId(), comp: "laliga", round: "RODADA 16ª", date: "13/12", time: "14:00", team1: "malaga", team2: "barcelona", stadium: "La Rosaleda", score: "x" },
   { id: cryptoId(), comp: "laliga", round: "RODADA 17ª", date: "20/12", time: "14:00", team1: "barcelona", team2: "real-sociedad", stadium: "Camp Nou", score: "x" },
   { id: cryptoId(), comp: "laliga", round: "RODADA 18ª", date: "03/01", time: "14:00", team1: "espanyol", team2: "barcelona", stadium: "RCDE Stadium", score: "x" },
