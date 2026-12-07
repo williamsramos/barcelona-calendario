@@ -26,7 +26,7 @@ const defaultGames = [
   { id: cryptoId(), comp: "laliga", round: "Rodada 12ª", date: "2026-11-08", time: "14:00", team1: "atletico-de-madrid", team2: "barcelona", stadium: "Cívitas Metropolitano", score: "1x2" },
   { id: cryptoId(), comp: "laliga", round: "Rodada 13ª", date: "2026-11-22", time: "14:00", team1: "barcelona", team2: "villarreal", stadium: "Camp Nou", score: "3x2" },
   { id: cryptoId(), comp: "laliga", round: "Rodada 14ª", date: "2026-11-29", time: "14:00", team1: "deportivo-a-coruna", team2: "barcelona", stadium: "Riazor", score: "1x5" },
-  { id: cryptoId(), comp: "laliga", round: "Rodada 15ª", date: "2026-12-05", time: "17:00", team1: "barcelona", team2: "celta-vigo", stadium: "Camp Nou", score: "x" },
+  { id: cryptoId(), comp: "laliga", round: "Rodada 15ª", date: "2026-12-05", time: "17:00", team1: "barcelona", team2: "celta-vigo", stadium: "Camp Nou", score: "4x1" },
   { id: cryptoId(), comp: "laliga", round: "Rodada 16ª", date: "2026-12-13", time: "14:30", team1: "malaga", team2: "barcelona", stadium: "La Rosaleda", score: "x" },
   { id: cryptoId(), comp: "laliga", round: "Rodada 17ª", date: "2026-12-19", time: "17:00", team1: "barcelona", team2: "real-sociedad", stadium: "Camp Nou", score: "x" },
   { id: cryptoId(), comp: "laliga", round: "Rodada 18ª", date: "2027-01-03", time: "14:00", team1: "espanyol", team2: "barcelona", stadium: "RCDE Stadium", score: "x" },
@@ -202,6 +202,10 @@ let activeTab = "todos";
 let activeSub = "todos";
 let editingId = null;
 let mandoSelecionado = "casa";
+
+// Controle do botão "Ver todos / Ver só os próximos" (jogos do Barça)
+const PROXIMOS_EXIBIDOS = 3;      // quantos jogos mostrar por padrão
+let proximosMostrarTodos = false;
 
 /* ======================= DATAS CORRIGIDAS ======================= */
 function parseDate(dstr) {
@@ -822,7 +826,7 @@ function initBuscaJogos() {
   });
 }
 
-const INTERESSE_VERSAO = "2026-11-06-r16";
+const INTERESSE_VERSAO = "2026-12-13-r16";
 const CHAVE_INTERESSE = "blaugrana_jogos_interesse";
 const CHAVE_INTERESSE_VERSAO = "blaugrana_jogos_interesse_versao";
 const RODADAS_EXIBIDAS = 3;
@@ -920,7 +924,6 @@ function normalizarJogoInteresse(j) {
 
 const JOGOS_INTERESSE_SEED = [
   // ---------------- LA LIGA: REAL MADRID & ATLÉTICO DE MADRID ----------------
-  [15, "2026-12-06", "12:15", "athletic-club", "real-madrid", "laliga"],
   [16, "2026-12-13", "17:00", "real-madrid", "osasuna", "laliga"],
   [17, "2026-12-20", "17:00", "deportivo-a-coruna", "real-madrid", "laliga"],
   [18, "2027-01-03", "", "real-madrid", "getafe", "laliga"],
@@ -944,7 +947,7 @@ const JOGOS_INTERESSE_SEED = [
   [38, "2027-05-30", "", "real-madrid", "deportivo-a-coruna", "laliga"],
 
   
-  [15, "2026-12-06", "17:00", "atletico-de-madrid", "real-betis", "laliga"],
+  
   [16, "2026-12-13", "10:00", "atletico-de-madrid", "valencia", "laliga"],
   [17, "2026-12-20", "12:15", "celta-vigo", "atletico-de-madrid", "laliga"],
   [18, "2027-01-03", "", "rayo-vallecano", "atletico-de-madrid", "laliga"],
@@ -1121,6 +1124,15 @@ function renderCardInteresse(j) {
   </div>`;
 }
 
+
+
+function jornadaAtualChampions() {
+  const prox = jogosInteresse
+    .filter(j => j.comp === "champions" && (j.m === "" || j.v === ""))
+    .sort((a, b) => (a.date ? parseDate(a.date) : 0) - (b.date ? parseDate(b.date) : 0))[0];
+  return prox ? Number(prox.rodada) || 6 : 6;
+}
+
 function renderJogosInteresse() {
   const ref = document.getElementById("section-proximos") || document.getElementById("section-recentes");
   if (!ref || !ref.parentElement) return;
@@ -1141,12 +1153,16 @@ function renderJogosInteresse() {
   }
 
   const visiveis = rodadasVisiveisInteresse();
+  const proxJornadaUcl = jornadaAtualChampions();
+
   const outros = jogosInteresse
     .filter(j => j.mandante !== "barcelona" && j.visitante !== "barcelona")
     .filter(j => activeTab === "todos" ? true : j.comp === activeTab)
     .filter(j => {
       if (j.comp === "champions") {
-        return CHAMPIONS_TARGET_TEAMS.has(j.mandante) || CHAMPIONS_TARGET_TEAMS.has(j.visitante);
+        const alvo = CHAMPIONS_TARGET_TEAMS.has(j.mandante) || CHAMPIONS_TARGET_TEAMS.has(j.visitante);
+        if (!alvo) return false;
+        return interesseMostrarTodas || j.rodada === proxJornadaUcl;
       }
       return interesseMostrarTodas || visiveis.includes(j.rodada);
     })
@@ -1155,16 +1171,18 @@ function renderJogosInteresse() {
       return (da - db) || String(a.hora).localeCompare(String(b.hora));
     });
 
-  const titulo = activeTab === "champions" 
-    ? "Champions League · Jogos em Destaque" 
+  const titulo = activeTab === "champions"
+    ? (interesseMostrarTodas ? "Champions League · Todas as Jornadas" : `Champions League · ${proxJornadaUcl}ª Jornada`)
     : (interesseMostrarTodas ? "Temporada completa" : rotuloRodadas(visiveis));
+
+  const mostrarBotaoTodas = activeTab === "laliga" || activeTab === "champions";
 
   sec.classList.remove("hidden");
   sec.innerHTML = `
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
       <h3 class="text-[11px] font-bold tracking-[0.2em] text-gold uppercase">${titulo} · jogos que interessam ao Barça</h3>
       <div class="flex items-center gap-3 shrink-0">
-        ${activeTab === "laliga" ? `<button onclick="alternarInteresseTodas()" class="text-[11px] font-semibold text-slate-400 hover:text-white transition-colors">${interesseMostrarTodas ? "Ver só as próximas" : "Ver todas"}</button>` : ""}
+        ${mostrarBotaoTodas ? `<button onclick="alternarInteresseTodas()" class="text-[11px] font-semibold text-slate-400 hover:text-white transition-colors">${interesseMostrarTodas ? "Ver só as próximas" : "Ver todas"}</button>` : ""}
         <button onclick="abrirModalInteresse()" class="text-[11px] font-semibold text-gold hover:text-white transition-colors">+ Adicionar jogo</button>
       </div>
     </div>
@@ -1317,8 +1335,11 @@ function renderLists() {
   }
 
   if (containerProximos) {
-    containerProximos.innerHTML = proximos.map(g => renderCard(g, nextGame && g.id === nextGame.id)).join("");
+    const limiteAtivo = proximosMostrarTodos || searchTerm.trim();
+    const proximosVisiveis = limiteAtivo ? proximos : proximos.slice(0, PROXIMOS_EXIBIDOS);
+    containerProximos.innerHTML = proximosVisiveis.map(g => renderCard(g, nextGame && g.id === nextGame.id)).join("");
     if (secProximos) secProximos.classList.toggle("hidden", activeSub === "recentes" || proximos.length === 0);
+    atualizarBotaoProximos(proximos.length);
   }
 
   if (emptyState) {
@@ -1328,6 +1349,50 @@ function renderLists() {
 
   renderJogosInteresse();
   if (typeof renderClassificacao === "function") renderClassificacao();
+}
+
+/* ======================= BOTÃO: VER TODOS / VER SÓ OS PRÓXIMOS ======================= */
+function alternarProximosBarca() {
+  proximosMostrarTodos = !proximosMostrarTodos;
+  render();
+}
+
+function atualizarBotaoProximos(totalProximos) {
+  const sec = document.getElementById("section-proximos");
+  const lista = document.getElementById("listProximos");
+  if (!sec || !lista) return;
+
+  // Remove o container antigo abaixo da lista, se existir
+  document.getElementById("btnProximosWrap")?.remove();
+
+  // Pega o título da seção ("Próximos jogos") e envolve em um cabeçalho flex
+  const titulo = sec.querySelector("h2, h3");
+  let header = sec.querySelector("#proximosHeader");
+
+  if (titulo && !header) {
+    header = document.createElement("div");
+    header.id = "proximosHeader";
+    header.className = "flex flex-wrap items-center justify-between gap-2 mb-3";
+    titulo.classList.remove("mb-3", "mb-4");
+    sec.insertBefore(header, titulo);
+    header.appendChild(titulo);
+  }
+
+  let btn = document.getElementById("btnProximosToggle");
+  if (!btn && header) {
+    btn = document.createElement("button");
+    btn.id = "btnProximosToggle";
+    btn.type = "button";
+    btn.className = "text-[11px] font-semibold text-slate-400 hover:text-white transition-colors shrink-0";
+    btn.addEventListener("click", alternarProximosBarca);
+    header.appendChild(btn);
+  }
+
+  if (!btn) return;
+
+  const precisaBotao = totalProximos > PROXIMOS_EXIBIDOS && !searchTerm.trim();
+  btn.classList.toggle("hidden", !precisaBotao);
+  btn.textContent = proximosMostrarTodos ? "Ver só as próximas" : "Ver todas";
 }
 
 /* ======================= RENDER PRINCIPAL ======================= */
@@ -1358,7 +1423,14 @@ function render() {
   const listProximosEl = document.getElementById("listProximos");
 
   if (listRecentesEl) listRecentesEl.innerHTML = recentes.map(g => renderCard(g, false)).join("");
-  if (listProximosEl) listProximosEl.innerHTML = proximos.map(g => renderCard(g, nextGame && g.id === nextGame.id)).join("");
+
+  // Limita os próximos jogos, a não ser que o usuário clique em "Ver todos" ou esteja buscando
+  const limiteAtivo = proximosMostrarTodos || searchTerm.trim();
+  const proximosVisiveis = limiteAtivo ? proximos : proximos.slice(0, PROXIMOS_EXIBIDOS);
+
+  if (listProximosEl) listProximosEl.innerHTML = proximosVisiveis.map(g => renderCard(g, nextGame && g.id === nextGame.id)).join("");
+
+  atualizarBotaoProximos(proximos.length);
 
   const totalVisible = (showRecentes ? recentes.length : 0) + (showProximos ? proximos.length : 0);
   const emptyState = document.getElementById("emptyState");
