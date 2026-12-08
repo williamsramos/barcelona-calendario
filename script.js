@@ -59,7 +59,7 @@ const defaultGames = [
   { id: cryptoId(), comp: "champions", round: "Fase de Liga · Jornada 3", date: "2026-10-20", time: "16:00", team1: "paris-saint-germain", team2: "barcelona", stadium: "Parc des Princes", score: "4x2" },
   { id: cryptoId(), comp: "champions", round: "Fase de Liga · Jornada 4", date: "2026-11-03", time: "17:00", team1: "barcelona", team2: "aston-villa", stadium: "Camp Nou", score: "3x0" },
   { id: cryptoId(), comp: "champions", round: "Fase de Liga · Jornada 5", date: "2026-11-25", time: "14:45", team1: "sabah", team2: "barcelona", stadium: "Bank Respublika Arena", score: "1x4" },
-  { id: cryptoId(), comp: "champions", round: "Fase de Liga · Jornada 6", date: "2026-12-08", time: "17:00", team1: "barcelona", team2: "manchester-city", stadium: "Camp Nou", score: "x" },
+  { id: cryptoId(), comp: "champions", round: "Fase de Liga · Jornada 6", date: "2026-12-08", time: "17:00", team1: "barcelona", team2: "manchester-city", stadium: "Camp Nou", score: "2x1" },
   { id: cryptoId(), comp: "champions", round: "Fase de Liga · Jornada 7", date: "2027-01-20", time: "17:00", team1: "sporting-cp", team2: "barcelona", stadium: "José Alvalade", score: "x" },
   { id: cryptoId(), comp: "champions", round: "Fase de Liga · Jornada 8", date: "2027-01-27", time: "17:00", team1: "barcelona", team2: "como", stadium: "Camp Nou", score: "x" },
 
@@ -170,7 +170,7 @@ function criarLinhaTabela(item) {
 
 const posicoesCompeticao = {
   laliga: "1º",
-  champions: "4º",
+  champions: "1º",
   copadelrey: "-",
   supercopa: "-",
   todos: "1º"
@@ -440,7 +440,7 @@ function renderCardLaLiga(stats) {
 function renderCardChampionsLeague(uclStats) {
   const totalPontos = uclStats.pontosConquistados !== undefined ? uclStats.pontosConquistados : (uclStats.pontos || 0);
   const statusProj = uclStats.statusClassificacao || "Zona de Classificação Direta (G-8)";
-  const posAtual = uclStats.posUclTexto || uclStats.posChampions || "4º (Fase de Liga)";
+  const posAtual = uclStats.posUclTexto || uclStats.posChampions || "1º (Fase de Liga)";
 
   return `
     <div class="col-span-full bg-gradient-to-r from-blue-950/80 via-navy-900/90 to-indigo-950/80 border border-blue-500/30 rounded-xl p-4 shadow-lg mb-2">
@@ -971,15 +971,7 @@ const JOGOS_INTERESSE_SEED = [
   [38, "2027-05-30", "", "real-betis", "atletico-de-madrid", "laliga"],
 
   // ---------------- CHAMPIONS LEAGUE (Fase de Liga - Jornadas 6 a 8) ----------------
-  [6, "2026-12-08", "14:45", "viking", "feyenoord", "champions"],
-  [6, "2026-12-08", "14:45", "villarreal", "sabah", "champions"],
-  [6, "2026-12-08", "17:00", "bayern", "slavia", "champions"],
-  [6, "2026-12-08", "17:00", "barcelona", "manchester-city", "champions"],
-  [6, "2026-12-08", "17:00", "roma", "sporting-cp", "champions"],
-  [6, "2026-12-08", "17:00", "aston-villa", "paris-saint-germain", "champions"],
-  [6, "2026-12-08", "17:00", "man-utd", "leipzig", "champions"],
-  [6, "2026-12-08", "17:00", "napoli", "brugge", "champions"],
-  [6, "2026-12-08", "17:00", "aek", "galatasaray", "champions"],
+
 
   [6, "2026-12-09", "14:45", "real-betis", "como", "champions"],
   [6, "2026-12-09", "14:45", "bratislava", "shakhtar", "champions"],
