@@ -55,47 +55,46 @@ const TEAMS = {
 };
 
 
-/* ======================= DADOS DA CLASSIFICAÇÃO (4ª rodada) ======================= */
-
+/* ======================= DADOS DA CLASSIFICAÇÃO (6ª rodada) ======================= */
 const dadosClassificacao = [
-  { pos: 1,  slug:'real-madrid',         pj:5, vit:5, e:0, der:0, gm:18, gc:8 },
-  { pos: 2,  slug:'paris-saint-germain', pj:5, vit:4, e:1, der:0, gm:22, gc:7 },
-  { pos: 3,  slug:'como',                pj:5, vit:4, e:0, der:1, gm:20, gc:6 },
-  { pos: 4,  slug:'barcelona',           pj:5, vit:4, e:0, der:1, gm:18, gc:7 },
-  { pos: 5,  slug:'liverpool',           pj:5, vit:4, e:0, der:1, gm:17, gc:10 },
-  { pos: 6,  slug:'real-betis',          pj:5, vit:4, e:0, der:1, gm:10, gc:6 },
-  { pos: 7,  slug:'arsenal',             pj:5, vit:3, e:2, der:0, gm:9,  gc:4 },
-  { pos: 8,  slug:'manchester-city',     pj:5, vit:3, e:1, der:1, gm:14, gc:9 },
-  
-  { pos: 9,  slug:'sporting-cp',         pj:5, vit:3, e:1, der:1, gm:10, gc:6 },
-  { pos: 10, slug:'dortmund',            pj:5, vit:3, e:1, der:1, gm:8,  gc:6 },
-  { pos: 11, slug:'aston-villa',         pj:5, vit:3, e:0, der:2, gm:12, gc:7 },
-  { pos: 12, slug:'inter',               pj:5, vit:3, e:0, der:2, gm:10, gc:6 },
-  { pos: 13, slug:'brugge',              pj:5, vit:3, e:0, der:2, gm:11, gc:10 },
-  { pos: 14, slug:'galatasaray',         pj:5, vit:3, e:0, der:2, gm:9,  gc:9 },
-  { pos: 15, slug:'bayern',              pj:5, vit:2, e:2, der:1, gm:13, gc:7 },
-  { pos: 16, slug:'fenerbahce',          pj:5, vit:2, e:2, der:1, gm:7,  gc:11 },
-  { pos: 17, slug:'stuttgart',           pj:5, vit:2, e:1, der:2, gm:7,  gc:6 },
-  { pos: 18, slug:'atletico-de-madrid',  pj:5, vit:2, e:1, der:2, gm:6,  gc:5 },
-  { pos: 19, slug:'man-utd',             pj:5, vit:2, e:1, der:2, gm:10, gc:10 },
-  { pos: 20, slug:'bodo',                pj:5, vit:2, e:1, der:2, gm:5,  gc:9 },
-  { pos: 21, slug:'lask',                pj:5, vit:2, e:0, der:3, gm:10, gc:10 },
-  { pos: 22, slug:'porto',               pj:5, vit:2, e:0, der:3, gm:7,  gc:7 },
-  { pos: 23, slug:'leipzig',             pj:5, vit:2, e:0, der:3, gm:8,  gc:12 },
-  { pos: 24, slug:'villarreal',          pj:5, vit:2, e:0, der:3, gm:9,  gc:14 },
-  
-  { pos: 25, slug:'roma',                pj:5, vit:1, e:2, der:2, gm:12, gc:10 },
-  { pos: 26, slug:'shakhtar',            pj:5, vit:1, e:1, der:3, gm:4,  gc:5 },
-  { pos: 27, slug:'viking',              pj:5, vit:1, e:1, der:3, gm:9,  gc:12 },
-  { pos: 28, slug:'napoli',              pj:5, vit:1, e:1, der:3, gm:8,  gc:13 },
-  { pos: 29, slug:'lille',               pj:5, vit:1, e:1, der:3, gm:6,  gc:11 },
-  { pos: 30, slug:'psv',                 pj:5, vit:1, e:1, der:3, gm:4,  gc:9 },
-  { pos: 31, slug:'aek',                 pj:5, vit:1, e:0, der:4, gm:5,  gc:12 },
-  { pos: 32, slug:'feyenoord',           pj:5, vit:1, e:0, der:4, gm:4,  gc:12 },
-  { pos: 33, slug:'sabah',               pj:5, vit:1, e:0, der:4, gm:5,  gc:14 },
-  { pos: 34, slug:'lens',                pj:5, vit:1, e:0, der:4, gm:5,  gc:19 },
-  { pos: 35, slug:'slavia',              pj:5, vit:0, e:1, der:4, gm:5,  gc:10 },
-  { pos: 36, slug:'bratislava',          pj:5, vit:0, e:0, der:5, gm:1,  gc:19 }
+  { pos: 1,  slug:'real-madrid',         pj:6, vit:6, e:0, der:0, gm:22, gc:10 },
+  { pos: 2,  slug:'barcelona',           pj:6, vit:5, e:0, der:1, gm:20, gc:8  },
+  { pos: 3,  slug:'paris-saint-germain', pj:6, vit:4, e:2, der:0, gm:23, gc:8  },
+  { pos: 4,  slug:'como',                pj:6, vit:4, e:1, der:1, gm:20, gc:6  },
+  { pos: 5,  slug:'real-betis',          pj:6, vit:4, e:1, der:1, gm:10, gc:6  },
+  { pos: 6,  slug:'dortmund',            pj:6, vit:4, e:1, der:1, gm:10, gc:7  },
+  { pos: 7,  slug:'liverpool',           pj:6, vit:4, e:0, der:2, gm:18, gc:12 },
+  { pos: 8,  slug:'sporting-cp',         pj:6, vit:3, e:2, der:1, gm:10, gc:6  },
+
+  { pos: 9,  slug:'arsenal',             pj:6, vit:3, e:2, der:1, gm:11, gc:8  },
+  { pos: 10, slug:'aston-villa',         pj:6, vit:3, e:1, der:2, gm:13, gc:8  },
+  { pos: 11, slug:'manchester-city',     pj:6, vit:3, e:1, der:2, gm:15, gc:11 },
+  { pos: 12, slug:'galatasaray',         pj:6, vit:3, e:1, der:2, gm:12, gc:12 },
+  { pos: 13, slug:'inter',               pj:6, vit:3, e:0, der:3, gm:11, gc:8  },
+  { pos: 14, slug:'porto',               pj:6, vit:3, e:0, der:3, gm:9,  gc:8  },
+  { pos: 15, slug:'brugge',              pj:6, vit:3, e:0, der:3, gm:12, gc:12 },
+  { pos: 16, slug:'villarreal',          pj:6, vit:3, e:0, der:3, gm:13, gc:16 },
+  { pos: 17, slug:'fenerbahce',          pj:6, vit:2, e:3, der:1, gm:9,  gc:13 },
+  { pos: 18, slug:'bayern',              pj:6, vit:2, e:2, der:2, gm:16, gc:12 },
+  { pos: 19, slug:'atletico-de-madrid',  pj:6, vit:2, e:2, der:2, gm:7,  gc:6  },
+  { pos: 20, slug:'man-utd',             pj:6, vit:2, e:2, der:2, gm:11, gc:11 },
+  { pos: 21, slug:'shakhtar',            pj:6, vit:2, e:1, der:3, gm:7,  gc:5  },
+  { pos: 22, slug:'lask',                pj:6, vit:2, e:1, der:3, gm:12, gc:12 },
+  { pos: 23, slug:'stuttgart',           pj:6, vit:2, e:1, der:3, gm:7,  gc:7  },
+  { pos: 24, slug:'viking',              pj:6, vit:2, e:1, der:3, gm:12, gc:14 },
+
+  { pos: 25, slug:'napoli',              pj:6, vit:2, e:1, der:3, gm:10, gc:14 },
+  { pos: 26, slug:'leipzig',             pj:6, vit:2, e:1, der:3, gm:9,  gc:13 },
+  { pos: 27, slug:'lille',               pj:6, vit:2, e:1, der:3, gm:7,  gc:11 },
+  { pos: 28, slug:'bodo',                pj:6, vit:2, e:1, der:3, gm:5,  gc:13 },
+  { pos: 29, slug:'roma',                pj:6, vit:1, e:3, der:2, gm:12, gc:10 },
+  { pos: 30, slug:'lens',                pj:6, vit:2, e:0, der:4, gm:9,  gc:19 },
+  { pos: 31, slug:'psv',                 pj:6, vit:1, e:2, der:3, gm:5,  gc:10 },
+  { pos: 32, slug:'slavia',              pj:6, vit:1, e:1, der:4, gm:10, gc:13 },
+  { pos: 33, slug:'aek',                 pj:6, vit:1, e:1, der:4, gm:8,  gc:15 },
+  { pos: 34, slug:'feyenoord',           pj:6, vit:1, e:0, der:5, gm:6,  gc:15 },
+  { pos: 35, slug:'sabah',               pj:6, vit:1, e:0, der:5, gm:7,  gc:18 },
+  { pos: 36, slug:'bratislava',          pj:6, vit:0, e:0, der:6, gm:1,  gc:22 }
 ].map(t => ({ ...t, pts: t.vit*3 + t.e, sg: t.gm - t.gc }));
 
 

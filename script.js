@@ -170,7 +170,7 @@ function criarLinhaTabela(item) {
 
 const posicoesCompeticao = {
   laliga: "1º",
-  champions: "1º",
+  champions: "2º",
   copadelrey: "-",
   supercopa: "-",
   todos: "1º"
@@ -405,7 +405,7 @@ function renderCardLaLiga(stats) {
   const totalJogos = stats.totalJogos !== undefined ? stats.totalJogos : (stats.totalJogados || 0);
   const totalPontos = stats.pontos !== undefined ? stats.pontos : 0;
   const statusProj = stats.statusLaLiga || stats.statusClassificacao || "Zona de Classificação";
-  const posAtual = stats.posLaLigaTexto || stats.posLaLiga || "1º";
+  const posAtual = stats.posLaLigaTexto || stats.posLaLiga || "2º";
 
   return `
     <div class="col-span-full bg-gradient-to-r from-red-950/80 via-navy-900/90 to-amber-950/80 border border-red-500/30 rounded-xl p-4 shadow-lg mb-2">
