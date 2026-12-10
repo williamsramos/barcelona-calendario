@@ -405,7 +405,7 @@ function renderCardLaLiga(stats) {
   const totalJogos = stats.totalJogos !== undefined ? stats.totalJogos : (stats.totalJogados || 0);
   const totalPontos = stats.pontos !== undefined ? stats.pontos : 0;
   const statusProj = stats.statusLaLiga || stats.statusClassificacao || "Zona de Classificação";
-  const posAtual = stats.posLaLigaTexto || stats.posLaLiga || "2º";
+  const posAtual = stats.posLaLigaTexto || stats.posLaLiga || "1º";
 
   return `
     <div class="col-span-full bg-gradient-to-r from-red-950/80 via-navy-900/90 to-amber-950/80 border border-red-500/30 rounded-xl p-4 shadow-lg mb-2">
@@ -440,7 +440,7 @@ function renderCardLaLiga(stats) {
 function renderCardChampionsLeague(uclStats) {
   const totalPontos = uclStats.pontosConquistados !== undefined ? uclStats.pontosConquistados : (uclStats.pontos || 0);
   const statusProj = uclStats.statusClassificacao || "Zona de Classificação Direta (G-8)";
-  const posAtual = uclStats.posUclTexto || uclStats.posChampions || "1º (Fase de Liga)";
+  const posAtual = uclStats.posUclTexto || uclStats.posChampions || "2º (Fase de Liga)";
 
   return `
     <div class="col-span-full bg-gradient-to-r from-blue-950/80 via-navy-900/90 to-indigo-950/80 border border-blue-500/30 rounded-xl p-4 shadow-lg mb-2">
@@ -972,16 +972,6 @@ const JOGOS_INTERESSE_SEED = [
 
   // ---------------- CHAMPIONS LEAGUE (Fase de Liga - Jornadas 6 a 8) ----------------
 
-
-  [6, "2026-12-09", "14:45", "real-betis", "como", "champions"],
-  [6, "2026-12-09", "14:45", "bratislava", "shakhtar", "champions"],
-  [6, "2026-12-09", "17:00", "liverpool", "porto", "champions"],
-  [6, "2026-12-09", "17:00", "arsenal", "real-madrid", "champions"],
-  [6, "2026-12-09", "17:00", "dortmund", "inter", "champions"],
-  [6, "2026-12-09", "17:00", "psv", "atletico-de-madrid", "champions"],
-  [6, "2026-12-09", "17:00", "stuttgart", "lille", "champions"],
-  [6, "2026-12-09", "17:00", "lask", "fenerbahce", "champions"],
-  [6, "2026-12-09", "17:00", "lens", "bodo", "champions"],
 
   [7, "2027-01-19", "14:45", "bodo", "atletico-de-madrid", "champions"],
   [7, "2027-01-19", "14:45", "galatasaray", "feyenoord", "champions"],
