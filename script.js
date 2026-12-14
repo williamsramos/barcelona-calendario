@@ -27,7 +27,7 @@ const defaultGames = [
   { id: cryptoId(), comp: "laliga", round: "Rodada 13ª", date: "2026-11-22", time: "14:00", team1: "barcelona", team2: "villarreal", stadium: "Camp Nou", score: "3x2" },
   { id: cryptoId(), comp: "laliga", round: "Rodada 14ª", date: "2026-11-29", time: "14:00", team1: "deportivo-a-coruna", team2: "barcelona", stadium: "Riazor", score: "1x5" },
   { id: cryptoId(), comp: "laliga", round: "Rodada 15ª", date: "2026-12-05", time: "17:00", team1: "barcelona", team2: "celta-vigo", stadium: "Camp Nou", score: "4x1" },
-  { id: cryptoId(), comp: "laliga", round: "Rodada 16ª", date: "2026-12-13", time: "14:30", team1: "malaga", team2: "barcelona", stadium: "La Rosaleda", score: "x" },
+  { id: cryptoId(), comp: "laliga", round: "Rodada 16ª", date: "2026-12-12", time: "14:30", team1: "malaga", team2: "barcelona", stadium: "La Rosaleda", score: "0x6" },
   { id: cryptoId(), comp: "laliga", round: "Rodada 17ª", date: "2026-12-19", time: "17:00", team1: "barcelona", team2: "real-sociedad", stadium: "Camp Nou", score: "x" },
   { id: cryptoId(), comp: "laliga", round: "Rodada 18ª", date: "2027-01-03", time: "14:00", team1: "espanyol", team2: "barcelona", stadium: "RCDE Stadium", score: "x" },
   { id: cryptoId(), comp: "laliga", round: "Rodada 19ª", date: "2027-01-10", time: "14:00", team1: "osasuna", team2: "barcelona", stadium: "El Sadar", score: "x" },
@@ -65,6 +65,7 @@ const defaultGames = [
 
     // ---------------- COPA ----------------
   { id: cryptoId(), comp: "supercopa", round: "Supercopa da España", date: "2027-02-02", time: "16:00", team1: "barcelona", team2: "atletico-de-madrid", stadium: "Volwswagen Arena Istambul", score: "x" },
+  { id: cryptoId(), comp: "supercopa", round: "Copa del Rey", date: "2026-12-15", time: "17:00", team1: "real-zaragoza", team2: "barcelona", stadium: "La Ramareda", score: "x" },
 
   // ---------------- AMISTOSOS / OUTROS ----------------
   { id: cryptoId(), comp: "amistoso", round: "Troféu Joan Gamper", date: "2026-08-19", time: "", team1: "barcelona", team2: "al-ahly", stadium: "Camp Nou", score: "2x1" },
@@ -129,7 +130,8 @@ const TEAMS = {
   "lens":              { name: "Lens",              abbr: "LEN", color: "#FFD100" },
   "man-utd":           { name: "Manchester Utd",    abbr: "MUN", color: "#DA291C" },
   "viking":            { name: "Viking FK",         abbr: "VIK", color: "#003399" },
-  "fenerbahce":        { name: "Fenerbahçe",        abbr: "FEN", color: "#FFED00" }
+  "fenerbahce":        { name: "Fenerbahçe",        abbr: "FEN", color: "#FFED00" },
+  "real-zaragoza":     { name: "Real Zaragoza",     abbr: "ZAR", color: "#174A8B" },
 };
 
 function gerarBadgeTime(slugTime) {

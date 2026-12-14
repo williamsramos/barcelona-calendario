@@ -86,14 +86,20 @@
   <div class="bg-navy-900/80 border border-white/10 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
     <div>
       <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Competição selecionada para + / -</p>
-      <p class="text-xs text-slate-500 mt-0.5">Os cards exibem o total e o detalhe por competição (LL = La Liga · UCL = Champions)</p>
+      <p class="text-xs text-slate-500 mt-0.5">LL = La Liga · UCL = Champions · SC = Supercopa · CDR = Copa del Rey</p>
     </div>
-    <div class="flex items-center gap-2 bg-navy-950 p-1 rounded-xl border border-navy-700">
-      <button type="button" data-comp="laliga" class="comp-selector px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-gold text-navy-950">
+    <div class="flex flex-wrap items-center gap-1.5 bg-navy-950 p-1 rounded-xl border border-navy-700">
+      <button type="button" data-comp="laliga" class="comp-selector px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-gold text-navy-950">
         La Liga
       </button>
-      <button type="button" data-comp="champions" class="comp-selector px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white">
+      <button type="button" data-comp="champions" class="comp-selector px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white">
         Champions League
+      </button>
+      <button type="button" data-comp="supercopa" class="comp-selector px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white">
+        Supercopa da Espanha
+      </button>
+      <button type="button" data-comp="copadelrey" class="comp-selector px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white">
+        Copa del Rey
       </button>
     </div>
   </div>
@@ -165,15 +171,40 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let competenciaAtiva = 'laliga';
 
-  // Helper para criar estatísticas separadas por competição
-  function statSplit(llG, uclG, llA, uclA) {
-    return {
-      goals: { laliga: llG, champions: uclG },
-      assists: { laliga: llA, champions: uclA }
-    };
-  }
+  const rotuloCompeticao = {
+    laliga: 'La Liga',
+    champions: 'Champions League',
+    supercopa: 'Supercopa da Espanha',
+    copadelrey: 'Copa del Rey'
+  };
 
-  // Elenco inicial atualizado com o levantamento consolidado (La Liga + UCL)
+  // Helper simples: passa (golsLL, golsUCL, assistLL, assistUCL) e, se quiser, { scG, scA, cdrG, cdrA }
+  function stats({
+  llG = 0,
+  uclG = 0,
+  llA = 0,
+  uclA = 0,
+  scG = 0,
+  scA = 0,
+  cdrG = 0,
+  cdrA = 0
+} = {}) {
+  return {
+    goals: {
+      laliga: Number(llG) || 0,
+      champions: Number(uclG) || 0,
+      supercopa: Number(scG) || 0,
+      copadelrey: Number(cdrG) || 0
+    },
+    assists: {
+      laliga: Number(llA) || 0,
+      champions: Number(uclA) || 0,
+      supercopa: Number(scA) || 0,
+      copadelrey: Number(cdrA) || 0
+    }
+  };
+}
+
   const elencoInicial = [
     // Goleiros
     { id: 1, name: "Joan García", position: "Goleiro", category: "goleiros" },
@@ -181,54 +212,69 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: 3, name: "Dominik Livaković", position: "Goleiro", category: "goleiros" },
     { id: 4, name: "Diego Kochen", position: "Goleiro", category: "goleiros" },
 
-    // Defensores
-    { id: 5, name: "Jules Koundé", position: "Defensor", category: "defensores", ...statSplit(1, 0, 1, 0) },
-    { id: 6, name: "João Cancelo", position: "Defensor", category: "defensores", ...statSplit(1, 1, 2, 2) },
-    { id: 7, name: "Alejandro Balde", position: "Defensor", category: "defensores", ...statSplit(0, 0, 0, 1) },
-    { id: 8, name: "Pau Cubarsí", position: "Defensor", category: "defensores", ...statSplit(0, 0, 2, 0) },
-    { id: 9, name: "Andreas Christensen", position: "Defensor", category: "defensores", ...statSplit(0, 0, 1, 0) },
-    { id: 10, name: "Eric García", position: "Defensor", category: "defensores", ...statSplit(1, 0, 0, 0) },
-    { id: 11, name: "Gerard Martín", position: "Defensor", category: "defensores", ...statSplit(1, 0, 0, 0) },
-    { id: 13, name: "Xavi Espart", position: "Defensor", category: "defensores", ...statSplit(1, 1, 2, 0) },
-    { id: 30, name: "Álex Campos", position: "Defensor", category: "defensores", ...statSplit(0, 0, 0, 0) },
+// Defensores
+    { id: 5, name: "Jules Koundé", position: "Defensor", category: "defensores", ...stats({ llG: 1, uclG: 0, llA: 2, uclA: 0, scG: 0, scA: 0, cdrG: 0, cdrA: 0 }) },
+    { id: 6, name: "João Cancelo", position: "Defensor", category: "defensores", ...stats({ llG: 1, uclG: 1, llA: 3, uclA: 2, scG: 0, scA: 0, cdrG: 0, cdrA: 0 }) },
+    { id: 7, name: "Alejandro Balde", position: "Defensor", category: "defensores", ...stats({ llG: 0, uclG: 0, llA: 0, uclA: 1, scG: 0, scA: 0, cdrG: 0, cdrA: 0 }) },
+    { id: 8, name: "Pau Cubarsí", position: "Defensor", category: "defensores", ...stats({ llG: 0, uclG: 0, llA: 2, uclA: 0, scG: 0, scA: 0, cdrG: 0, cdrA: 0 }) },
+    { id: 9, name: "Andreas Christensen", position: "Defensor", category: "defensores", ...stats({ llG: 0, uclG: 0, llA: 1, uclA: 0, scG: 0, scA: 0, cdrG: 0, cdrA: 0 }) },
+    { id: 10, name: "Eric García", position: "Defensor", category: "defensores", ...stats({ llG: 1, uclG: 0, llA: 0, uclA: 0, scG: 0, scA: 0, cdrG: 0, cdrA: 0 }) },
+    { id: 11, name: "Gerard Martín", position: "Defensor", category: "defensores", ...stats({ llG: 1, uclG: 0, llA: 1, uclA: 0, scG: 0, scA: 0, cdrG: 0, cdrA: 0 }) },
+    { id: 13, name: "Xavi Espart", position: "Defensor", category: "defensores", ...stats({ llG: 1, uclG: 1, llA: 2, uclA: 0, scG: 0, scA: 0, cdrG: 0, cdrA: 0 }) },
+    { id: 30, name: "Álex Campos", position: "Defensor", category: "defensores", ...stats({ llG: 0, uclG: 0, llA: 0, uclA: 0, scG: 0, scA: 0, cdrG: 0, cdrA: 0 }) },
 
     // Meio-campistas
-    { id: 14, name: "Pedri", position: "Meio-campista", category: "meias", badge: "(Vice-Capitão)", ...statSplit(1, 0, 4, 1) },
-    { id: 15, name: "Gavi", position: "Meio-campista", category: "meias", ...statSplit(1, 0, 0, 0) },
-    { id: 16, name: "Frenkie de Jong", position: "Meio-campista", category: "meias", ...statSplit(0, 0, 0, 0) },
-    { id: 17, name: "Dani Olmo", position: "Meio-campista", category: "meias", ...statSplit(2, 0, 4, 1) },
-    { id: 18, name: "Fermín López", position: "Meio-campista", category: "meias", ...statSplit(8, 1, 6, 2) },
-    { id: 19, name: "Rodri", position: "Meio-campista", category: "meias", ...statSplit(1, 0, 1, 0) },
-    { id: 21, name: "Marc Bernal", position: "Meio-campista", category: "meias", ...statSplit(0, 0, 2, 0) },
-    { id: 31, name: "Brian Fariñas", position: "Meio-campista", category: "meias", ...statSplit(0, 0, 0, 0) },
+    { id: 14, name: "Pedri", position: "Meio-campista", category: "meias", badge: "(Vice-Capitão)", ...stats({ llG: 1, uclG: 0, llA: 4, uclA: 1, scG: 0, scA: 0, cdrG: 0, cdrA: 0 }) },
+    { id: 15, name: "Gavi", position: "Meio-campista", category: "meias", ...stats({ llG: 1, uclG: 0, llA: 0, uclA: 0, scG: 0, scA: 0, cdrG: 0, cdrA: 0 }) },
+    { id: 16, name: "Frenkie de Jong", position: "Meio-campista", category: "meias", ...stats({ llG: 0, uclG: 0, llA: 0, uclA: 0, scG: 0, scA: 0, cdrG: 0, cdrA: 0 }) },
+    { id: 17, name: "Dani Olmo", position: "Meio-campista", category: "meias", ...stats({ llG: 2, uclG: 0, llA: 4, uclA: 2, scG: 0, scA: 0, cdrG: 0, cdrA: 0 }) },
+    { id: 18, name: "Fermín López", position: "Meio-campista", category: "meias", ...stats({ llG: 10, uclG: 2, llA: 6, uclA: 2, scG: 0, scA: 0, cdrG: 0, cdrA: 0 }) },
+    { id: 19, name: "Rodri", position: "Meio-campista", category: "meias", ...stats({ llG: 1, uclG: 0, llA: 1, uclA: 0, scG: 0, scA: 0, cdrG: 0, cdrA: 0 }) },
+    { id: 21, name: "Marc Bernal", position: "Meio-campista", category: "meias", ...stats({ llG: 0, uclG: 0, llA: 2, uclA: 0, scG: 0, scA: 0, cdrG: 0, cdrA: 0 }) },
+    { id: 31, name: "Brian Fariñas", position: "Meio-campista", category: "meias", ...stats({ llG: 0, uclG: 0, llA: 0, uclA: 0, scG: 0, scA: 0, cdrG: 0, cdrA: 0 }) },
 
     // Atacantes
-    { id: 22, name: "Lamine Yamal", position: "Atacante", category: "atacantes", ...statSplit(12, 3, 11, 4) },
-    { id: 23, name: "Raphinha", position: "Atacante", category: "atacantes", badge: "(Capitão)", ...statSplit(21, 4, 3, 0) },
-    { id: 24, name: "Anthony Gordon", position: "Atacante", category: "atacantes", ...statSplit(3, 3, 5, 0) },
-    { id: 25, name: "Karim Adeyemi", position: "Atacante", category: "atacantes", ...statSplit(2, 3, 3, 0) },
-    { id: 28, name: "Hamza Abdelkarim", position: "Atacante", category: "atacantes", ...statSplit(0, 0, 0, 0) },
-    { id: 29, name: "Gabriel Jesus", position: "Atacante", category: "atacantes", ...statSplit(3, 2, 1, 0) }
+    { id: 22, name: "Lamine Yamal", position: "Atacante", category: "atacantes", ...stats({ llG: 12, uclG: 3, llA: 11, uclA: 4, scG: 0, scA: 0, cdrG: 0, cdrA: 0 }) },
+    { id: 23, name: "Raphinha", position: "Atacante", category: "atacantes", badge: "(Capitão)", ...stats({ llG: 22, uclG: 5, llA: 4, uclA: 0, scG: 0, scA: 0, cdrG: 0, cdrA: 0 }) },
+    { id: 24, name: "Anthony Gordon", position: "Atacante", category: "atacantes", ...stats({ llG: 3, uclG: 3, llA: 5, uclA: 0, scG: 0, scA: 0, cdrG: 0, cdrA: 0 }) },
+    { id: 25, name: "Karim Adeyemi", position: "Atacante", category: "atacantes", ...stats({ llG: 3, uclG: 3, llA: 5, uclA: 0, scG: 0, scA: 0, cdrG: 0, cdrA: 0 }) },
+    { id: 28, name: "Hamza Abdelkarim", position: "Atacante", category: "atacantes", ...stats({ llG: 0, uclG: 0, llA: 0, uclA: 0, scG: 0, scA: 0, cdrG: 0, cdrA: 0 }) },
+    { id: 29, name: "Gabriel Jesus", position: "Atacante", category: "atacantes", ...stats({ llG: 5, uclG: 2, llA: 1, uclA: 0, scG: 0, scA: 0, cdrG: 0, cdrA: 0 }) }
   ];
+
+  function normalizarSplit(raw) {
+    if (typeof raw === 'object' && raw !== null) {
+      return {
+        laliga: Number(raw.laliga) || 0,
+        champions: Number(raw.champions) || 0,
+        supercopa: Number(raw.supercopa) || 0,
+        copadelrey: Number(raw.copadelrey) || 0
+      };
+    }
+    return {
+      laliga: Number(raw) || 0,
+      champions: 0,
+      supercopa: 0,
+      copadelrey: 0
+    };
+  }
 
   function normalizarJogador(j) {
     if (j.category === 'goleiros') return j;
-    const goals = typeof j.goals === 'object' && j.goals !== null
-      ? { laliga: Number(j.goals.laliga) || 0, champions: Number(j.goals.champions) || 0 }
-      : { laliga: Number(j.goals) || 0, champions: 0 };
-
-    const assists = typeof j.assists === 'object' && j.assists !== null
-      ? { laliga: Number(j.assists.laliga) || 0, champions: Number(j.assists.champions) || 0 }
-      : { laliga: Number(j.assists) || 0, champions: 0 };
-
-    return { ...j, goals, assists };
+    return {
+      ...j,
+      goals: normalizarSplit(j.goals),
+      assists: normalizarSplit(j.assists)
+    };
   }
 
-  const salvo = JSON.parse(localStorage.getItem('elencoBarca_v3'));
-  let elenco = Array.isArray(salvo) ? salvo.map(normalizarJogador) : elencoInicial;
+  const salvoV5 = JSON.parse(localStorage.getItem('elencoBarca_v5'));
+  const salvoAnterior = JSON.parse(localStorage.getItem('elencoBarca_v4') || localStorage.getItem('elencoBarca_v3'));
+  const baseSalva = Array.isArray(salvoV5) ? salvoV5 : (Array.isArray(salvoAnterior) ? salvoAnterior : null);
+  let elenco = baseSalva ? baseSalva.map(normalizarJogador) : elencoInicial;
 
   function salvarElenco() {
-    localStorage.setItem('elencoBarca_v3', JSON.stringify(elenco));
+    localStorage.setItem('elencoBarca_v5', JSON.stringify(elenco));
     renderizarElenco();
   }
 
@@ -259,6 +305,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     Object.values(containers).forEach(c => { if (c) c.innerHTML = ''; });
 
+    const nomeComp = rotuloCompeticao[competenciaAtiva];
+
     elenco.forEach(j => {
       const isGoleiro = j.category === 'goleiros';
       const badgeText = j.badge ? `<span class="text-xs text-gold font-normal">${j.badge}</span>` : '';
@@ -277,13 +325,17 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         `;
       } else {
-        const gLL = j.goals.laliga;
-        const gUCL = j.goals.champions;
-        const gTotal = gLL + gUCL;
+        const gLL = j.goals?.laliga ?? 0;
+        const gUCL = j.goals?.champions ?? 0;
+        const gSC = j.goals?.supercopa ?? 0;
+        const gCDR = j.goals?.copadelrey ?? 0;
+        const gTotal = gLL + gUCL + gSC + gCDR;
 
-        const aLL = j.assists.laliga;
-        const aUCL = j.assists.champions;
-        const aTotal = aLL + aUCL;
+        const aLL = j.assists?.laliga ?? 0;
+        const aUCL = j.assists?.champions ?? 0;
+        const aSC = j.assists?.supercopa ?? 0;
+        const aCDR = j.assists?.copadelrey ?? 0;
+        const aTotal = aLL + aUCL + aSC + aCDR;
 
         card.innerHTML = `
           <div class="min-w-0">
@@ -292,16 +344,17 @@ document.addEventListener('DOMContentLoaded', () => {
             </h3>
             <p class="text-[11px] text-slate-400">${j.position}</p>
           </div>
-          <div class="flex items-center gap-2.5 shrink-0">
+          <div class="flex items-center gap-2 shrink-0">
             <!-- Contador de Gols -->
             <div class="flex items-center gap-1">
               <div class="px-2 py-1 rounded-xl bg-navy-800 border border-navy-700 ${gTotal > 0 ? 'text-gold' : 'text-slate-300'} flex flex-col items-center leading-tight">
                 <span class="text-xs font-semibold flex items-center gap-1">⚽ <span>${gTotal}</span></span>
-                <span class="text-[9px] text-slate-400 font-mono">LL:${gLL} · UCL:${gUCL}</span>
+                <span class="text-[8px] text-slate-400 font-mono">LL:${gLL} · UCL:${gUCL}</span>
+                <span class="text-[8px] text-slate-400 font-mono">SC:${gSC} · CDR:${gCDR}</span>
               </div>
               <div class="flex flex-col gap-0.5">
-                <button data-id="${j.id}" data-type="goals" data-action="add" class="btn-stat w-4 h-4 bg-navy-800 hover:bg-gold hover:text-navy-950 text-slate-300 text-[10px] font-bold rounded flex items-center justify-center transition" title="Adicionar gol (${competenciaAtiva})">+</button>
-                <button data-id="${j.id}" data-type="goals" data-action="sub" class="btn-stat w-4 h-4 bg-navy-800 hover:bg-red-500 hover:text-white text-slate-300 text-[10px] font-bold rounded flex items-center justify-center transition" title="Remover gol (${competenciaAtiva})">-</button>
+                <button data-id="${j.id}" data-type="goals" data-action="add" class="btn-stat w-4 h-4 bg-navy-800 hover:bg-gold hover:text-navy-950 text-slate-300 text-[10px] font-bold rounded flex items-center justify-center transition" title="Adicionar gol (${nomeComp})">+</button>
+                <button data-id="${j.id}" data-type="goals" data-action="sub" class="btn-stat w-4 h-4 bg-navy-800 hover:bg-red-500 hover:text-white text-slate-300 text-[10px] font-bold rounded flex items-center justify-center transition" title="Remover gol (${nomeComp})">-</button>
               </div>
             </div>
 
@@ -309,11 +362,12 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="flex items-center gap-1">
               <div class="px-2 py-1 rounded-xl bg-navy-800 border border-navy-700 ${aTotal > 0 ? 'text-sky-400' : 'text-slate-300'} flex flex-col items-center leading-tight">
                 <span class="text-xs font-semibold flex items-center gap-1">🅰️ <span>${aTotal}</span></span>
-                <span class="text-[9px] text-slate-400 font-mono">LL:${aLL} · UCL:${aUCL}</span>
+                <span class="text-[8px] text-slate-400 font-mono">LL:${aLL} · UCL:${aUCL}</span>
+                <span class="text-[8px] text-slate-400 font-mono">SC:${aSC} · CDR:${aCDR}</span>
               </div>
               <div class="flex flex-col gap-0.5">
-                <button data-id="${j.id}" data-type="assists" data-action="add" class="btn-stat w-4 h-4 bg-navy-800 hover:bg-sky-400 hover:text-navy-950 text-slate-300 text-[10px] font-bold rounded flex items-center justify-center transition" title="Adicionar assistência (${competenciaAtiva})">+</button>
-                <button data-id="${j.id}" data-type="assists" data-action="sub" class="btn-stat w-4 h-4 bg-navy-800 hover:bg-red-500 hover:text-white text-slate-300 text-[10px] font-bold rounded flex items-center justify-center transition" title="Remover assistência (${competenciaAtiva})">-</button>
+                <button data-id="${j.id}" data-type="assists" data-action="add" class="btn-stat w-4 h-4 bg-navy-800 hover:bg-sky-400 hover:text-navy-950 text-slate-300 text-[10px] font-bold rounded flex items-center justify-center transition" title="Adicionar assistência (${nomeComp})">+</button>
+                <button data-id="${j.id}" data-type="assists" data-action="sub" class="btn-stat w-4 h-4 bg-navy-800 hover:bg-red-500 hover:text-white text-slate-300 text-[10px] font-bold rounded flex items-center justify-center transition" title="Remover assistência (${nomeComp})">-</button>
               </div>
             </div>
           </div>
