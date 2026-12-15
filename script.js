@@ -65,10 +65,10 @@ const defaultGames = [
 
     // ---------------- COPA ----------------
   { id: cryptoId(), comp: "supercopa", round: "Supercopa da España", date: "2027-02-02", time: "16:00", team1: "barcelona", team2: "atletico-de-madrid", stadium: "Volwswagen Arena Istambul", score: "x" },
-  { id: cryptoId(), comp: "supercopa", round: "Copa del Rey", date: "2026-12-15", time: "17:00", team1: "real-zaragoza", team2: "barcelona", stadium: "La Ramareda", score: "x" },
+  { id: cryptoId(), comp: "copadelrey", round: "Copa del Rey", date: "2026-12-15", time: "17:00", team1: "real-zaragoza", team2: "barcelona", stadium: "La Ramareda", score: "x" },
 
   // ---------------- AMISTOSOS / OUTROS ----------------
-  { id: cryptoId(), comp: "amistoso", round: "Troféu Joan Gamper", date: "2026-08-19", time: "", team1: "barcelona", team2: "al-ahly", stadium: "Camp Nou", score: "2x1" },
+  { id: cryptoId(), comp: "joangamper", round: "Troféu Joan Gamper", date: "2026-08-19", time: "", team1: "barcelona", team2: "al-ahly", stadium: "Camp Nou", score: "2x1" },
 ];
 
 let games = JSON.parse(localStorage.getItem("blaugrana_games")) || defaultGames;
@@ -198,7 +198,7 @@ const COMPS = [
   { id: "laliga",    label: "La Liga" },
   { id: "champions", label: "Champions League" },
   { id: "copas",     label: "Copas", match: ["copadelrey", "supercopa"] },
-  { id: "amistoso",  label: "Amistosos" },
+  { id: "amistoso",  label: "Amistosos", match: ["amistoso", "joangamper"] },
 ];
 let activeTab = "todos";
 let activeSub = "todos";

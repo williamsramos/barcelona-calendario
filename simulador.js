@@ -1,7 +1,7 @@
 // =========================================================================
 // CORREÇÃO DE CACHE E RODADA INICIAL (LA LIGA: 10ª / CHAMPIONS: 4ª)
 // =========================================================================
-const VERSAO_SIMULADOR_MOBILE = "v2026_r16_ucl6";
+const VERSAO_SIMULADOR_MOBILE = "v2026_r17_ucl7";
 
 if (localStorage.getItem("versao_app_simulador") !== VERSAO_SIMULADOR_MOBILE) {
   // Limpa o cache antigo que estava travando o mobile nas rodadas erradas (3ª ou 9ª)
@@ -12,11 +12,11 @@ if (localStorage.getItem("versao_app_simulador") !== VERSAO_SIMULADOR_MOBILE) {
 
 // Garante que o estado inicial comece na rodada correta caso não haja seleção salva
 if (!localStorage.getItem("current_laliga_round")) {
-  localStorage.setItem("current_laliga_round", "16"); // Começa a partir da 16ª rodada
+  localStorage.setItem("current_laliga_round", "17"); // Começa a partir da 16ª rodada
 }
 
 if (!localStorage.getItem("current_ucl_round")) {
-  localStorage.setItem("current_ucl_round", "6"); // Começa a partir da 6ª rodada da Champions
+  localStorage.setItem("current_ucl_round", "7"); // Começa a partir da 6ª rodada da Champions
 }
 
 /* ===========================================================
@@ -30,7 +30,6 @@ function cryptoId() {
 
 let games = [
   // LA LIGA · 1º TURNO
-  { id: cryptoId(), comp: "laliga", round: "RODADA 16ª", date: "13/12", time: "14:00", team1: "malaga", team2: "barcelona", stadium: "La Rosaleda", score: "0x6" },
   { id: cryptoId(), comp: "laliga", round: "RODADA 17ª", date: "20/12", time: "14:00", team1: "barcelona", team2: "real-sociedad", stadium: "Camp Nou", score: "x" },
   { id: cryptoId(), comp: "laliga", round: "RODADA 18ª", date: "03/01", time: "14:00", team1: "espanyol", team2: "barcelona", stadium: "RCDE Stadium", score: "x" },
   { id: cryptoId(), comp: "laliga", round: "RODADA 19ª", date: "10/01", time: "14:00", team1: "osasuna", team2: "barcelona", stadium: "El Sadar", score: "x" },
@@ -56,9 +55,12 @@ let games = [
   { id: cryptoId(), comp: "laliga", round: "RODADA 38ª", date: "30/05", time: "14:00", team1: "getafe", team2: "barcelona", stadium: "Coliseum Alfonso Pérez", score: "x" },
 
   // CHAMPIONS LEAGUE
-  { id: cryptoId(), comp: "champions", round: "Fase de Liga · Jornada 6", date: "08/12", time: "17:00", team1: "barcelona", team2: "manchester-city", stadium: "Camp Nou", score: "3x1" },
   { id: cryptoId(), comp: "champions", round: "Fase de Liga · Jornada 7", date: "20/01", time: "17:00", team1: "sporting-cp", team2: "barcelona", stadium: "José Alvalade", score: "x" },
   { id: cryptoId(), comp: "champions", round: "Fase de Liga · Jornada 8", date: "27/01", time: "17:00", team1: "como", team2: "barcelona", stadium: "Camp Nou", score: "x" },
+
+      // ---------------- COPA ----------------
+  { id: cryptoId(), comp: "copadelrey", round: "Copa del Rey", date: "15/12", time: "17:00", team1: "real-zaragoza", team2: "barcelona", stadium: "La Ramareda", score: "0x5" },
+
 ];
 
 function formatTeamName(slug) {
