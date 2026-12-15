@@ -173,8 +173,8 @@ function criarLinhaTabela(item) {
 const posicoesCompeticao = {
   laliga: "1º",
   champions: "2º",
-  copadelrey: "-",
-  supercopa: "-",
+  copadelrey: "Fase de 32",
+  supercopa: "Semifinal",
   todos: "1º"
 };
 
@@ -474,6 +474,79 @@ function renderCardChampionsLeague(uclStats) {
   `;
 }
 
+function renderCardCopaDelRey(stats = {}) {
+  const totalJogos = stats.totalJogosCopaDelRey ?? stats.jogosCopaDelRey ?? stats.totalJogos ?? 1;
+  const faseAtual = stats.faseCopaDelRey || stats.faseAtual || "Fase de 32";
+  const statusProj = stats.statusCopaDelRey || stats.statusClassificacao || "Na disputa";
+  const adversario = stats.adversarioCopaDelRey || stats.proximoConfronto || "Real Zaragoza";
+  
+
+  return `
+    <div class="col-span-full bg-gradient-to-r from-amber-950/80 via-navy-900/90 to-red-950/80 border border-amber-500/30 rounded-xl p-4 shadow-lg mb-2">
+      <div class="flex flex-col sm:flex-row items-center justify-between border-b border-white/10 pb-3 mb-3 gap-2">
+        <span class="text-xs uppercase tracking-widest font-bold text-amber-400 flex items-center gap-1.5">
+          🏆 COPA DEL REY
+        </span>
+        <div class="flex items-center gap-3">
+          <span class="text-xs bg-gold/20 text-gold px-2.5 py-0.5 rounded-full border border-gold/30 font-semibold">
+            ${faseAtual}
+          </span>
+          <span class="text-[11px] bg-amber-500/20 text-amber-300 px-2.5 py-0.5 rounded-full border border-amber-400/30">
+            ${totalJogos} Jogos
+          </span>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between text-center sm:text-left gap-2 px-1">
+        <div>
+          <p class="text-[10px] uppercase text-slate-400">Status Projetado</p>
+          <p class="text-xs font-bold text-emerald-400 mt-0.5">${statusProj}</p>
+        </div>
+        <div class="text-center sm:text-right">
+          <p class="text-[10px] uppercase text-slate-400">Confronto / Destaque</p>
+          <p class="text-xs font-bold text-gold mt-0.5">${adversario}</p>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderCardSupercopa(stats = {}) {
+  const totalJogos = stats.totalJogosSupercopa ?? stats.jogosSupercopa ?? stats.totalJogos ?? 1;
+  const faseAtual = stats.faseSupercopa || stats.faseAtual || "Semifinal";
+  const statusProj = stats.statusSupercopa || stats.statusClassificacao || "Na disputa";
+  const adversario = stats.adversarioSupercopa || stats.proximoConfronto || "Atlético de Madrid";
+
+  return `
+    <div class="col-span-full bg-gradient-to-r from-blaugrana/40 via-navy-900/90 to-navy-800/80 border border-gold/30 rounded-xl p-4 shadow-lg mb-2">
+      <div class="flex flex-col sm:flex-row items-center justify-between border-b border-white/10 pb-3 mb-3 gap-2">
+        <span class="text-xs uppercase tracking-widest font-bold text-gold flex items-center gap-1.5">
+          ⚡ SUPERCOPA DA ESPANHA
+        </span>
+        <div class="flex items-center gap-3">
+          <span class="text-xs bg-gold/20 text-gold px-2.5 py-0.5 rounded-full border border-gold/30 font-semibold">
+            ${faseAtual}
+          </span>
+          <span class="text-[11px] bg-blaugrana/30 text-rose-200 px-2.5 py-0.5 rounded-full border border-blaugrana/40">
+            ${totalJogos} Jogos
+          </span>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between text-center sm:text-left gap-2 px-1">
+        <div>
+          <p class="text-[10px] uppercase text-slate-400">Status Projetado</p>
+          <p class="text-xs font-bold text-emerald-400 mt-0.5">${statusProj}</p>
+        </div>
+        <div class="text-center sm:text-right">
+          <p class="text-[10px] uppercase text-slate-400">Confronto / Destaque</p>
+          <p class="text-xs font-bold text-gold mt-0.5">${adversario}</p>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 /* ======================= DASHBOARD DE ESTATÍSTICAS ======================= */
 function computeStats(list = []) {
   const jogados = Array.isArray(list) 
@@ -602,44 +675,137 @@ function statCard(label, value, colorClass) {
     </div>`;
 }
 
+function renderCardLaLigaChampionsTodos(laLigaStats, uclStats) {
+  const ptsLaLiga = laLigaStats.pontos !== undefined ? laLigaStats.pontos : (laLigaStats.pts || 0);
+  const ptsUcl = uclStats.pontosConquistados !== undefined ? uclStats.pontosConquistados : (uclStats.pontos || 0);
+  const totalPontosCombinados = ptsLaLiga + ptsUcl;
+
+  const jogosLaLiga = laLigaStats.totalJogos !== undefined ? laLigaStats.totalJogos : (laLigaStats.totalJogados || 0);
+  const jogosUcl = uclStats.totalJogos !== undefined ? uclStats.totalJogos : (uclStats.totalJogados || 0);
+  const totalJogosCombinados = jogosLaLiga + jogosUcl;
+
+  return `
+    <div class="col-span-full bg-gradient-to-r from-red-950/75 via-navy-900/90 to-sky-950/75 border border-gold/30 rounded-xl p-4 shadow-lg mb-2">
+      <div class="flex flex-col sm:flex-row items-center justify-between border-b border-white/10 pb-3 mb-3 gap-2">
+        <span class="text-xs uppercase tracking-widest font-bold text-gold flex items-center gap-1.5">
+          🇪🇸 LALIGA + 🏆 CHAMPIONS LEAGUE
+        </span>
+        <div class="flex items-center gap-3">
+          <span class="text-xs bg-gold/20 text-gold px-2.5 py-0.5 rounded-full border border-gold/30 font-semibold">
+            ${totalPontosCombinados} pts combinados
+          </span>
+          <span class="text-[11px] bg-sky-500/20 text-sky-300 px-2.5 py-0.5 rounded-full border border-sky-400/30">
+            ${totalJogosCombinados} Jogos combinados
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-center sm:text-left px-1">
+        <div>
+          <p class="text-[10px] uppercase text-slate-400">La Liga</p>
+          <p class="text-xs font-bold text-red-300 mt-0.5">${ptsLaLiga} pts · ${jogosLaLiga} jogos</p>
+        </div>
+        <div class="sm:text-right">
+          <p class="text-[10px] uppercase text-slate-400">Champions League</p>
+          <p class="text-xs font-bold text-sky-300 mt-0.5">${ptsUcl} pts · ${jogosUcl} jogos</p>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderCardCopasTodos(copaDelReyStats, supercopaStats, jogosCopasList = []) {
+  const jogosCdr = copaDelReyStats.totalJogosCopaDelRey ?? copaDelReyStats.jogosCopaDelRey ?? (copaDelReyStats.totalJogos || 1);
+  const jogosSc = supercopaStats.totalJogosSupercopa ?? supercopaStats.jogosSupercopa ?? (supercopaStats.totalJogos || 1);
+  const totalJogosCopas = jogosCopasList.length > 0 ? jogosCopasList.length : (jogosCdr + jogosSc);
+
+  const faseCdr = copaDelReyStats.faseCopaDelRey || copaDelReyStats.faseAtual || "Fase de 32";
+  const faseSc = supercopaStats.faseSupercopa || supercopaStats.faseAtual || "Semifina";
+
+  return `
+    <div class="col-span-full bg-gradient-to-r from-amber-950/75 via-navy-900/90 to-blaugrana/40 border border-amber-500/30 rounded-xl p-4 shadow-lg mb-2">
+      <div class="flex flex-col sm:flex-row items-center justify-between border-b border-white/10 pb-3 mb-3 gap-2">
+        <span class="text-xs uppercase tracking-widest font-bold text-amber-400 flex items-center gap-1.5">
+          🏆 COPA DEL REY + ⚡ SUPERCOPA
+        </span>
+        <div class="flex items-center gap-3">
+          <span class="text-[11px] bg-amber-500/20 text-amber-300 px-2.5 py-0.5 rounded-full border border-amber-400/30 font-semibold">
+            ${totalJogosCopas} Jogos nas Copas
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-center sm:text-left px-1">
+        <div>
+          <p class="text-[10px] uppercase text-slate-400">Copa del Rey</p>
+          <p class="text-xs font-bold text-amber-300 mt-0.5">${faseCdr} · ${jogosCdr} jogos</p>
+        </div>
+        <div class="sm:text-right">
+          <p class="text-[10px] uppercase text-slate-400">Supercopa da Espanha</p>
+          <p class="text-xs font-bold text-gold mt-0.5">${faseSc} · ${jogosSc} jogos</p>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 function renderDashboard() {
   const tabAtual = typeof activeTab !== "undefined" ? activeTab : "todos";
   const list = gamesForTab(tabAtual);
   const todosOsJogos = gamesForTab("todos");
-  
+
   const s = computeStats(list);
   const uclStats = computeChampionsStats(todosOsJogos);
-  const totalPontosUcl = uclStats.pontosConquistados !== undefined ? uclStats.pontosConquistados : (uclStats.pontos || 0);
+
+  const jogosLaLiga = todosOsJogos.filter(g => {
+    const comp = (g.comp || g.competicao || g.competition || "").toLowerCase();
+    return comp === "laliga" || comp.includes("liga");
+  });
+  const laLigaStats = jogosLaLiga.length > 0 ? computeStats(jogosLaLiga) : s;
+
+  const jogosCopas = todosOsJogos.filter(g => {
+    const comp = (g.comp || g.competicao || g.competition || "").toLowerCase();
+    return comp === "copadelrey" || comp === "supercopa" || comp.includes("copa") || comp.includes("supercopa");
+  });
+  const copasStats = jogosCopas.length > 0 ? computeStats(jogosCopas) : s;
+
   const compLabel = COMPS.find(c => c.id === tabAtual)?.label || "Geral";
 
   const titleEl = document.getElementById("dashboardTitle");
   if (titleEl) titleEl.textContent = `Desempenho · ${compLabel}`;
 
-  const isChampions = tabAtual === "champions" || tabAtual === "todos";
-  const isLaLigaTab = tabAtual === "laliga" || tabAtual === "todos";
-  
   const saldoFormatado = s.saldoGols > 0 ? `+${s.saldoGols}` : s.saldoGols;
   const corSaldo = s.saldoGols > 0 ? "text-emerald-400" : (s.saldoGols < 0 ? "text-red-400" : "text-slate-300");
 
   const gridEl = document.getElementById("statGrid");
   if (gridEl) {
     let headerHtml = "";
-    
-    if (isChampions && tabAtual === "champions") {
-      headerHtml = renderCardChampionsLeague(uclStats);
+
+    if (tabAtual === "todos") {
+      headerHtml = `
+        ${renderCardLaLigaChampionsTodos(laLigaStats, uclStats)}
+        ${renderCardCopasTodos(copasStats, copasStats, jogosCopas)}
+      `;
     } else if (tabAtual === "laliga") {
-      headerHtml = renderCardLaLiga(s);
+      headerHtml = renderCardLaLiga(laLigaStats);
+    } else if (tabAtual === "champions") {
+      headerHtml = renderCardChampionsLeague(uclStats);
+    } else if (tabAtual === "copas") {
+      headerHtml = `
+        ${renderCardCopaDelRey(copasStats)}
+        ${renderCardSupercopa(copasStats)}
+      `;
     }
 
     let cardPosicaoHtml = "";
     if (tabAtual === "laliga") {
-      cardPosicaoHtml = statCard("Posição La Liga", s.posLaLiga, "text-gold");
+      cardPosicaoHtml = statCard("Posição La Liga", laLigaStats.posLaLiga, "text-gold");
     } else if (tabAtual === "champions") {
-      cardPosicaoHtml = statCard("Posição Champions", s.posChampions, "text-gold");
-    } else {
+      cardPosicaoHtml = statCard("Posição Champions", uclStats.posChampions || s.posChampions, "text-gold");
+    } else if (tabAtual === "copas") {
       cardPosicaoHtml = `
-        ${statCard("Posição La Liga", s.posLaLiga, "text-gold")}
-        ${statCard("Posição Champions", s.posChampions, "text-gold")}
+        ${statCard("Fase Copa del Rey", copasStats.faseCopaDelRey || copasStats.faseAtual || "Fase de 32", "text-gold")}
+        ${statCard("Fase Supercopa", copasStats.faseSupercopa || copasStats.faseAtual || "Semifinal", "text-gold")}
       `;
     }
 
