@@ -65,7 +65,7 @@ const defaultGames = [
 
     // ---------------- COPA ----------------
   { id: cryptoId(), comp: "supercopa", round: "Supercopa da España", date: "2027-02-02", time: "16:00", team1: "barcelona", team2: "atletico-de-madrid", stadium: "Volwswagen Arena Istambul", score: "x" },
-  { id: cryptoId(), comp: "copadelrey", round: "Copa del Rey", date: "2026-12-15", time: "17:00", team1: "real-zaragoza", team2: "barcelona", stadium: "La Ramareda", score: "x" },
+  { id: cryptoId(), comp: "copadelrey", round: "Copa del Rey", date: "2026-12-15", time: "17:00", team1: "real-zaragoza", team2: "barcelona", stadium: "La Ramareda", score: "0x3" },
 
   // ---------------- AMISTOSOS / OUTROS ----------------
   { id: cryptoId(), comp: "joangamper", round: "Troféu Joan Gamper", date: "2026-08-19", time: "", team1: "barcelona", team2: "al-ahly", stadium: "Camp Nou", score: "2x1" },
@@ -476,9 +476,9 @@ function renderCardChampionsLeague(uclStats) {
 
 function renderCardCopaDelRey(stats = {}) {
   const totalJogos = stats.totalJogosCopaDelRey ?? stats.jogosCopaDelRey ?? stats.totalJogos ?? 1;
-  const faseAtual = stats.faseCopaDelRey || stats.faseAtual || "Fase de 32";
+  const faseAtual = stats.faseCopaDelRey || stats.faseAtual || "Oitavas de Final";
   const statusProj = stats.statusCopaDelRey || stats.statusClassificacao || "Na disputa";
-  const adversario = stats.adversarioCopaDelRey || stats.proximoConfronto || "Real Zaragoza";
+  const adversario = stats.adversarioCopaDelRey || stats.proximoConfronto || "-";
   
 
   return `
