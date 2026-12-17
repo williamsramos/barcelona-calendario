@@ -8,7 +8,13 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-<link rel="shortcut icon" href="logo_barça.svg" type="image/x-icon">
+<link rel="shortcut icon" href="logo_barça.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="logo_barça.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Barcelona">
+<meta name="theme-color" content="#A50044">
 
 <!-- ✅ ÚNICO lugar onde Tailwind config é definido -->
 <script>
@@ -105,5 +111,14 @@
   </footer>
 
   <script src="utils.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker
+          .register("/barcelona-calendario/sw.js", { scope: "/barcelona-calendario/" })
+          .catch((err) => console.error("Erro ao registrar Service Worker:", err));
+      });
+    }
+  </script>
 </body>
 </html>
