@@ -1,9 +1,9 @@
-const CACHE_NAME = "barcelona-calendario-v1";
+const CACHE_NAME = "barcelona-calendario-v2";
 const ASSETS = [
   "/barcelona-calendario/",
   "/barcelona-calendario/index.html",
   "/barcelona-calendario/manifest.json",
-  "/barcelona-calendario/logo_barça.svg",
+  "/barcelona-calendario/logo_barça.png",
   "/barcelona-calendario/style.css",
   "/barcelona-calendario/utils.js",
   "/barcelona-calendario/campnou.png",

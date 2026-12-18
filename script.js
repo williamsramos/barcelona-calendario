@@ -175,7 +175,7 @@ function criarLinhaTabela(item) {
 const posicoesCompeticao = {
   laliga: "1º",
   champions: "2º",
-  copadelrey: "Fase de 32",
+  copadelrey: "Oitavas de Finais",
   supercopa: "Semifinal",
   todos: "1º"
 };
@@ -480,7 +480,7 @@ function renderCardCopaDelRey(stats = {}) {
   const totalJogos = stats.totalJogosCopaDelRey ?? stats.jogosCopaDelRey ?? stats.totalJogos ?? 1;
   const faseAtual = stats.faseCopaDelRey || stats.faseAtual || "Oitavas de Final";
   const statusProj = stats.statusCopaDelRey || stats.statusClassificacao || "Na disputa";
-  const adversario = stats.adversarioCopaDelRey || stats.proximoConfronto || "-";
+  const adversario = stats.adversarioCopaDelRey || stats.proximoConfronto || "Sporting  Gijon";
   
 
   return `
@@ -721,8 +721,8 @@ function renderCardCopasTodos(copaDelReyStats, supercopaStats, jogosCopasList = 
   const jogosSc = supercopaStats.totalJogosSupercopa ?? supercopaStats.jogosSupercopa ?? (supercopaStats.totalJogos || 1);
   const totalJogosCopas = jogosCopasList.length > 0 ? jogosCopasList.length : (jogosCdr + jogosSc);
 
-  const faseCdr = copaDelReyStats.faseCopaDelRey || copaDelReyStats.faseAtual || "Fase de 32";
-  const faseSc = supercopaStats.faseSupercopa || supercopaStats.faseAtual || "Semifina";
+  const faseCdr = copaDelReyStats.faseCopaDelRey || copaDelReyStats.faseAtual || "Oitavas de Fnais";
+  const faseSc = supercopaStats.faseSupercopa || supercopaStats.faseAtual || "Semifinal";
 
   return `
     <div class="col-span-full bg-gradient-to-r from-amber-950/75 via-navy-900/90 to-blaugrana/40 border border-amber-500/30 rounded-xl p-4 shadow-lg mb-2">
@@ -806,7 +806,7 @@ function renderDashboard() {
       cardPosicaoHtml = statCard("Posição Champions", uclStats.posChampions || s.posChampions, "text-gold");
     } else if (tabAtual === "copas") {
       cardPosicaoHtml = `
-        ${statCard("Fase Copa del Rey", copasStats.faseCopaDelRey || copasStats.faseAtual || "Fase de 32", "text-gold")}
+        ${statCard("Fase Copa del Rey", copasStats.faseCopaDelRey || copasStats.faseAtual || "Oitavas de Finais", "text-gold")}
         ${statCard("Fase Supercopa", copasStats.faseSupercopa || copasStats.faseAtual || "Semifinal", "text-gold")}
       `;
     }
