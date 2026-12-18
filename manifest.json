@@ -8,14 +8,14 @@
   "theme_color": "#A50044",
   "icons": [
     {
-      "src": "logo_barça.svg",
+      "src": "logo_barça.png",
       "sizes": "192x192",
-      "type": "image/svg+xml"
+      "type": "image/png"
     },
     {
-      "src": "logo_barça.svg",
+      "src": "logo_barça.png",
       "sizes": "512x512",
-      "type": "image/svg+xml"
+      "type": "image/png"
     }
   ]
 }
