@@ -477,7 +477,7 @@ function renderCardChampionsLeague(uclStats) {
 }
 
 function renderCardCopaDelRey(stats = {}) {
-  const totalJogos = stats.totalJogosCopaDelRey ?? stats.jogosCopaDelRey ?? stats.totalJogos ?? 1;
+  const totalJogos = stats.totalJogosCopaDelRey ?? stats.jogosCopaDelRey ?? stats.totalJogos ?? 2;
   const faseAtual = stats.faseCopaDelRey || stats.faseAtual || "Oitavas de Final";
   const statusProj = stats.statusCopaDelRey || stats.statusClassificacao || "Na disputa";
   const adversario = stats.adversarioCopaDelRey || stats.proximoConfronto || "Sporting  Gijon";
@@ -996,7 +996,7 @@ function initBuscaJogos() {
   });
 }
 
-const INTERESSE_VERSAO = "2026-12-13-r16";
+const INTERESSE_VERSAO = "2026-12-13-r17";
 const CHAVE_INTERESSE = "blaugrana_jogos_interesse";
 const CHAVE_INTERESSE_VERSAO = "blaugrana_jogos_interesse_versao";
 const RODADAS_EXIBIDAS = 3;
@@ -1279,7 +1279,7 @@ function jornadaAtualChampions() {
   const prox = jogosInteresse
     .filter(j => j.comp === "champions" && (j.m === "" || j.v === ""))
     .sort((a, b) => (a.date ? parseDate(a.date) : 0) - (b.date ? parseDate(b.date) : 0))[0];
-  return prox ? Number(prox.rodada) || 6 : 6;
+  return prox ? Number(prox.rodada) || 7 : 7;
 }
 
 function renderJogosInteresse() {
