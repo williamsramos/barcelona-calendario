@@ -717,7 +717,7 @@ function renderCardLaLigaChampionsTodos(laLigaStats, uclStats) {
 }
 
 function renderCardCopasTodos(copaDelReyStats, supercopaStats, jogosCopasList = []) {
-  const jogosCdr = copaDelReyStats.totalJogosCopaDelRey ?? copaDelReyStats.jogosCopaDelRey ?? (copaDelReyStats.totalJogos || 1);
+  const jogosCdr = copaDelReyStats.totalJogosCopaDelRey ?? copaDelReyStats.jogosCopaDelRey ?? (copaDelReyStats.totalJogos || 2);
   const jogosSc = supercopaStats.totalJogosSupercopa ?? supercopaStats.jogosSupercopa ?? (supercopaStats.totalJogos || 1);
   const totalJogosCopas = jogosCopasList.length > 0 ? jogosCopasList.length : (jogosCdr + jogosSc);
 
