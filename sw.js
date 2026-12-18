@@ -3,7 +3,7 @@ const ASSETS = [
   "/barcelona-calendario/",
   "/barcelona-calendario/index.html",
   "/barcelona-calendario/manifest.json",
-  "/barcelona-calendario/logo_barça.png",
+  "/barcelona-calendario/logo_barca.png",
   "/barcelona-calendario/style.css",
   "/barcelona-calendario/utils.js",
   "/barcelona-calendario/campnou.png",
