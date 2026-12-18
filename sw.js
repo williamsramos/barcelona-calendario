@@ -1,11 +1,11 @@
-const CACHE_NAME = "barcelona-calendario-v4";
+const CACHE_NAME = "barcelona-calendario-v5";
 const BASE = new URL(self.registration.scope).pathname;
 
 const ASSETS = [
   `${BASE}`,
   `${BASE}index.html`,
   `${BASE}manifest.json`,
-  `${BASE}logo_barca.png`,
+  `${BASE}logo-barca.png`,
   `${BASE}style.css`,
   `${BASE}utils.js`,
   `${BASE}campnou.png`,

@@ -1,19 +1,19 @@
 {
   "name": "Portal Blaugrana",
   "short_name": "Barcelona FC",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": ".",
+  "scope": ".",
   "display": "standalone",
   "background_color": "#080D1A",
   "theme_color": "#A50044",
   "icons": [
     {
-      "src": "/logo_barça.png",
+      "src": "logo-barca.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/logo_barça.png",
+      "src": "logo-barca.png",
       "sizes": "512x512",
       "type": "image/png"
     }
