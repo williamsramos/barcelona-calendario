@@ -117,26 +117,26 @@ const LocalStorage = {
 
 // ===== DADOS DE CLASSIFICAÇÃO =====
 const dadosClassificacaoInicial = [
-  { pos: 1, slug: "barcelona", clube: "Barcelona", pts: 48, pj: 17, vit: 16, e: 0, der: 1, gm: 68, gc: 18, sg: 50, ultimas: ["V", "V", "V", "V", "V"] },
-  { pos: 2, slug: "real-madrid", clube: "Real Madrid", pts: 40, pj: 17, vit: 13, e: 1, der: 3, gm: 44, gc: 14, sg: 30, ultimas: ["V", "D", "V", "E", "V"] },
-  { pos: 3, slug: "atletico-madrid", clube: "Atlético de Madrid", pts: 35, pj: 17, vit: 11, e: 2, der: 4, gm: 37, gc: 22, sg: 15, ultimas: ["D", "V", "V", "D", "E"] },
+  { pos: 1, slug: "barcelona", clube: "Barcelona", pts: 51, pj: 18, vit: 17, e: 0, der: 1, gm: 71, gc: 18, sg: 53, ultimas: ["V", "V", "V", "V", "V"] },
+  { pos: 2, slug: "real-madrid", clube: "Real Madrid", pts: 43, pj: 18, vit: 14, e: 1, der: 3, gm: 47, gc: 14, sg: 33, ultimas: ["D", "V", "E", "V", "V"] },
+  { pos: 3, slug: "atletico-madrid", clube: "Atlético de Madrid", pts: 38, pj: 18, vit: 12, e: 2, der: 4, gm: 39, gc: 22, sg: 17, ultimas: ["V", "V", "D", "E", "V"] },
   { pos: 4, slug: "betis", clube: "Betis", pts: 31, pj: 16, vit: 9, e: 4, der: 3, gm: 28, gc: 23, sg: 5, ultimas: ["V", "E", "D", "V", "E"] },
-  { pos: 5, slug: "sevilla", clube: "Sevilla", pts: 26, pj: 16, vit: 7, e: 5, der: 4, gm: 28, gc: 23, sg: 5, ultimas: ["E", "E", "V", "V", "E"] },
-  { pos: 6, slug: "real-sociedad", clube: "Real Sociedad", pts: 25, pj: 17, vit: 8, e: 1, der: 8, gm: 28, gc: 34, sg: -6, ultimas: ["D", "D", "D", "D", "V"] },
-  { pos: 7, slug: "ath-bilbao", clube: "Athletic Bilbao", pts: 24, pj: 16, vit: 6, e: 6, der: 4, gm: 26, gc: 17, sg: 9, ultimas: ["E", "D", "V", "E", "E"] },
-  { pos: 8, slug: "villarreal", clube: "Villarreal", pts: 24, pj: 16, vit: 7, e: 3, der: 6, gm: 26, gc: 20, sg: 6, ultimas: ["V", "D", "V", "V", "V"] },
-  { pos: 9, slug: "alaves", clube: "Alavés", pts: 21, pj: 16, vit: 5, e: 6, der: 5, gm: 25, gc: 24, sg: 1, ultimas: ["E", "V", "V", "E", "E"] },
-  { pos: 10, slug: "racing", clube: "Racing Santander", pts: 21, pj: 16, vit: 6, e: 3, der: 7, gm: 25, gc: 36, sg: -11, ultimas: ["V", "V", "V", "D", "E"] },
-  { pos: 11, slug: "la-coruna", clube: "Deportivo La Coruña", pts: 19, pj: 16, vit: 4, e: 7, der: 5, gm: 20, gc: 24, sg: -4, ultimas: ["E", "D", "D", "V", "E"] },
-  { pos: 12, slug: "osasuna", clube: "Osasuna", pts: 19, pj: 16, vit: 5, e: 4, der: 7, gm: 16, gc: 29, sg: -13, ultimas: ["E", "V", "E", "V", "D"] },
-  { pos: 13, slug: "espanyol", clube: "Espanyol", pts: 18, pj: 16, vit: 4, e: 6, der: 6, gm: 17, gc: 17, sg: 0, ultimas: ["E", "V", "E", "E", "E"] },
-  { pos: 14, slug: "rayo-vallecano", clube: "Rayo Vallecano", pts: 18, pj: 16, vit: 5, e: 3, der: 8, gm: 18, gc: 30, sg: -12, ultimas: ["D", "D", "V", "V", "D"] },
-  { pos: 15, slug: "valencia", clube: "Valencia", pts: 17, pj: 16, vit: 4, e: 5, der: 7, gm: 15, gc: 23, sg: -8, ultimas: ["V", "D", "V", "V", "E"] },
-  { pos: 16, slug: "celta-de-vigo", clube: "Celta de Vigo", pts: 14, pj: 16, vit: 2, e: 8, der: 6, gm: 14, gc: 19, sg: -5, ultimas: ["D", "E", "D", "D", "E"] },
-  { pos: 17, slug: "levante", clube: "Levante", pts: 13, pj: 16, vit: 2, e: 7, der: 7, gm: 22, gc: 30, sg: -8, ultimas: ["E", "E", "D", "D", "E"] },
-  { pos: 18, slug: "getafe", clube: "Getafe", pts: 13, pj: 16, vit: 3, e: 4, der: 9, gm: 8, gc: 26, sg: -18, ultimas: ["D", "D", "E", "D", "D"] },
-  { pos: 19, slug: "elche", clube: "Elche", pts: 12, pj: 16, vit: 2, e: 6, der: 8, gm: 17, gc: 26, sg: -9, ultimas: ["D", "E", "D", "D", "E"] },
-  { pos: 20, slug: "malaga", clube: "Málaga", pts: 5, pj: 16, vit: 0, e: 5, der: 11, gm: 13, gc: 40, sg: -27, ultimas: ["D", "E", "D", "D", "D"] }
+  { pos: 5, slug: "sevilla", clube: "Sevilla", pts: 29, pj: 17, vit: 8, e: 5, der: 4, gm: 32, gc: 23, sg: 9, ultimas: ["E", "V", "V", "E", "V"] },
+  { pos: 6, slug: "villarreal", clube: "Villarreal", pts: 27, pj: 17, vit: 8, e: 3, der: 6, gm: 29, gc: 21, sg: 8, ultimas: ["D", "V", "V", "V", "V"] },
+  { pos: 7, slug: "real-sociedad", clube: "Real Sociedad", pts: 25, pj: 18, vit: 8, e: 1, der: 9, gm: 28, gc: 37, sg: -9, ultimas: ["D", "D", "D", "V", "D"] },
+  { pos: 8, slug: "ath-bilbao", clube: "Athletic Bilbao", pts: 24, pj: 16, vit: 6, e: 6, der: 4, gm: 26, gc: 17, sg: 9, ultimas: ["E", "D", "V", "E", "E"] },
+  { pos: 9, slug: "alaves", clube: "Alavés", pts: 24, pj: 17, vit: 6, e: 6, der: 5, gm: 27, gc: 24, sg: 3, ultimas: ["V", "V", "E", "E", "V"] },
+  { pos: 10, slug: "espanyol", clube: "Espanyol", pts: 21, pj: 17, vit: 5, e: 6, der: 6, gm: 19, gc: 17, sg: 2, ultimas: ["V", "E", "E", "E", "V"] },
+  { pos: 11, slug: "rayo-vallecano", clube: "Rayo Vallecano", pts: 21, pj: 17, vit: 6, e: 3, der: 8, gm: 21, gc: 32, sg: -11, ultimas: ["D", "V", "V", "D", "V"] },
+  { pos: 12, slug: "racing", clube: "Racing Santander", pts: 21, pj: 17, vit: 6, e: 3, der: 8, gm: 25, gc: 40, sg: -15, ultimas: ["V", "V", "D", "E", "D"] },
+  { pos: 13, slug: "la-coruna", clube: "Deportivo La Coruña", pts: 19, pj: 17, vit: 4, e: 7, der: 6, gm: 20, gc: 27, sg: -7, ultimas: ["D", "D", "V", "E", "D"] },
+  { pos: 14, slug: "osasuna", clube: "Osasuna", pts: 19, pj: 17, vit: 5, e: 4, der: 8, gm: 17, gc: 32, sg: -15, ultimas: ["V", "E", "V", "D", "D"] },
+  { pos: 15, slug: "valencia", clube: "Valencia", pts: 17, pj: 17, vit: 4, e: 5, der: 8, gm: 15, gc: 25, sg: -10, ultimas: ["D", "V", "V", "E", "D"] },
+  { pos: 16, slug: "getafe", clube: "Getafe", pts: 16, pj: 17, vit: 4, e: 4, der: 9, gm: 9, gc: 26, sg: -17, ultimas: ["D", "E", "D", "D", "V"] },
+  { pos: 17, slug: "celta-de-vigo", clube: "Celta de Vigo", pts: 14, pj: 17, vit: 2, e: 8, der: 7, gm: 14, gc: 21, sg: -7, ultimas: ["E", "D", "D", "E", "D"] },
+  { pos: 18, slug: "levante", clube: "Levante", pts: 13, pj: 17, vit: 2, e: 7, der: 8, gm: 22, gc: 31, sg: -9, ultimas: ["E", "D", "D", "E", "D"] },
+  { pos: 19, slug: "elche", clube: "Elche", pts: 12, pj: 17, vit: 2, e: 6, der: 9, gm: 17, gc: 28, sg: -11, ultimas: ["E", "D", "D", "E", "D"] },
+  { pos: 20, slug: "malaga", clube: "Málaga", pts: 5, pj: 17, vit: 0, e: 5, der: 12, gm: 15, gc: 43, sg: -28, ultimas: ["D", "D", "D", "E", "D"] }
 ];
 
 
@@ -145,7 +145,7 @@ const dadosClassificacaoInicial = [
 
 
 // Aumente este valor SEMPRE que atualizar dadosClassificacaoInicial
-   const CLASSIFICACAO_VERSAO = "2026-12-07-r16";
+   const CLASSIFICACAO_VERSAO = "2026-12-22-r17";
 
 let dadosClassificacao = (() => {
   const versaoSalva = LocalStorage.get('laliga_classificacao_versao');
